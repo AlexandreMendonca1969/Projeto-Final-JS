@@ -10,7 +10,7 @@ let tarefas = [];
 function listarTarefas(lista = tarefas) {
   olListagemTarefas.innerHTML = "";
 
-  lista.forEach((tarefa, indice) => {
+  lista.forEach((tarefa) => {
     const li = document.createElement("li");
 
     const textoTarefa = document.createElement("span");
@@ -50,17 +50,55 @@ function listarTarefas(lista = tarefas) {
     botaoRemover.appendChild(imgLixeira);
 
     botaoRemover.addEventListener("click", () => {
-      const indice = tarefas.indexOf(tarefa);
-      if (indice !== -1) {
-        tarefas.splice(indice, 1);
+      const indiceRemover = tarefas.indexOf(tarefa);
+      if (indiceRemover !== -1) {
+        tarefas.splice(indiceRemover, 1);
       }
       listarTarefas();
+    });
+
+    const setaSubir = document.createElement("button");
+    const imgSetaSubir = document.createElement("img");
+    imgSetaSubir.src = "./imagens/subir.png";
+    setaSubir.appendChild(imgSetaSubir);
+
+    setaSubir.addEventListener("click", () => {
+      const indiceSubir = tarefas.indexOf(tarefa);
+      if (indiceSubir > 0 && tarefas.length > 1) {
+        [tarefas[indiceSubir - 1], tarefas[indiceSubir]] = [
+          tarefas[indiceSubir],
+          tarefas[indiceSubir - 1],
+        ];
+        listarTarefas();
+      } else {
+        alert("Não tem como subir essa tarefa!!!");
+      }
+    });
+
+    const setaDescer = document.createElement("button");
+    const imgSetaDescer = document.createElement("img");
+    imgSetaDescer.src = "./imagens/descer.png";
+    setaDescer.appendChild(imgSetaDescer);
+
+    setaDescer.addEventListener("click", () => {
+      const indiceDescer = tarefas.indexOf(tarefa);
+      if (indiceDescer === tarefas.length - 1) {
+        alert("Não tem como descer essa tarefa!!!");
+      } else {
+        [tarefas[indiceDescer], tarefas[indiceDescer + 1]] = [
+          tarefas[indiceDescer + 1],
+          tarefas[indiceDescer],
+        ];
+        listarTarefas();
+      }
     });
 
     li.appendChild(marcarTarefa);
     li.appendChild(textoTarefa);
     li.appendChild(botaoEditar);
     li.appendChild(botaoRemover);
+    li.appendChild(setaSubir);
+    li.appendChild(setaDescer);
     olListagemTarefas.appendChild(li);
   });
 }
