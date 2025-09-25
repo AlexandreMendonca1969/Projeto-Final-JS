@@ -50,9 +50,9 @@ function listarTarefas(lista = tarefas) {
     botaoRemover.appendChild(imgLixeira);
 
     botaoRemover.addEventListener("click", () => {
-      const indexGlobal = tarefas.indexOf(tarefa);
-      if (indexGlobal !== -1) {
-        tarefas.splice(indexGlobal, 1);
+      const indice = tarefas.indexOf(tarefa);
+      if (indice !== -1) {
+        tarefas.splice(indice, 1);
       }
       listarTarefas();
     });
